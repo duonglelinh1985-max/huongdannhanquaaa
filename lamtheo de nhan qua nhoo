@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hướng dẫn từng bước (Fade-in)</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+            text-align: center;
+        }
+        h1 {
+            color: #333;
+        }
+        ol {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            text-align: left;
+        }
+        li {
+            margin: 15px 0;
+            line-height: 1.5;
+            opacity: 0;               /* Ẩn ban đầu */
+            transition: opacity 1s;   /* hiệu ứng mờ dần 1 giây */
+        }
+        .show {
+            opacity: 1;               /* Khi có class này → hiện */
+        }
+        .highlight {
+            color: #007BFF;
+            font-weight: bold;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            background-color: #007BFF;
+            color: white;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <h1>Hướng dẫn đến phần thưởng</h1>
+    <ol id="steps">
+        <li>Từ cửa lớp, <span class="highlight">rẽ trái</span> đi theo hành lang đến chỗ thang máy.</li>
+        <li>Vào <span class="highlight">thang máy số 6</span> và xuống <span class="highlight">tầng G</span>.</li>
+        <li>Di chuyển ra khỏi thang máy và đi về phía canteen.</li>
+        <li>Phần thưởng đang đợi bạn ở <span class="highlight">máy bán nước tự động đối diện canteen</span>.</li>
+    </ol>
+
+    <button id="nextBtn">Bắt đầu</button>
+
+    <script>
+        const steps = document.querySelectorAll('#steps li');
+        const button = document.getElementById('nextBtn');
+        let currentStep = 0;
+
+        button.addEventListener('click', () => {
+            if (currentStep < steps.length) {
+                steps[currentStep].classList.add('show'); // thêm class fade-in
+                currentStep++;
+                if (currentStep === steps.length) {
+                    button.style.display = 'none';
+                } else {
+                    button.textContent = 'Tiếp tục';
+                }
+            }
+        });
+    </script>
+</body>
+</html>
